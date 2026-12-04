@@ -179,6 +179,11 @@ Delete `../bb-check` when you are done.
 - Justified text is hyphenated (Typst's default); the user chose to keep it.
 - The sample Appendix A2 in `content/appendix.typ` starts directly with a table, on purpose
   (the user chose not to add a section). Appendices may do this; the fallback gap handles it.
+- The CO-PO mapping table has columns PO1–PO11 and PSO I–PSO II, matching the PO and PSO lists.
+  It is set in 10 pt like the coordinator's table, and the two PSO columns are `auto` width so
+  "PSO I" / "PSO II" stay on one line (`PSO~I` uses a non-breaking space).
+  The coordinator's document also had PO12 and PSO3 columns and a VLSI note (left over from another
+  department's template); the user had them removed. Don't add them back.
 - Contents and lists keep ruled table borders.
 - The inner title page lists student names only (no roll numbers).
 
