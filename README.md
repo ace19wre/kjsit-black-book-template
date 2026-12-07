@@ -43,7 +43,9 @@ BLACK BOOK/
 │   │   ├── 03-mathematics.typ
 │   │   └── 04-citing-references.typ
 │   ├── appendix.typ
-│   ├── publications.typ
+│   ├── publications.typ       papers, certificates, the paper's similarity + AI reports
+│   ├── black-book-reports.typ the black book's similarity + AI reports (last pages)
+│   ├── reports/               put the report PDFs here
 │   ├── images/                put your figures/screenshots here
 │   ├── data/                  CSV files for tables (optional)
 │   └── references/            your .bib files
@@ -179,6 +181,26 @@ Label an equation `<->` to leave it unnumbered. See Chapter 3 of the tutorial fo
 ### …add an appendix?
 
 Each `= Title` in `content/appendix.typ` starts a new appendix, numbered **A1, A2, …** (sections A1.1, figures/tables A1.1, equations (A1.1)). Delete everything in that file if you don't need appendices.
+
+### …attach the similarity and AI reports?
+
+AI&DS needs four reports, each as its **first few important pages** (e.g. the summary page with the percentage):
+
+| Report | Goes in | Where it appears in the book |
+|---|---|---|
+| Similarity report of the conference paper | `content/publications.typ` | inside *Publications and Certificates*, after your paper |
+| AI report of the conference paper | `content/publications.typ` | right after the paper's similarity report |
+| Similarity report of the black book | `content/black-book-reports.typ` | after *Publications and Certificates* (last pages of the book) |
+| AI report of the black book | `content/black-book-reports.typ` | right after the black book's similarity report |
+
+Each file already has a dashed placeholder page for every report. Put the downloaded report PDF in `content/reports/`, then add `file:` and the pages you need:
+
+```typ
+#attach-report([Similarity report of the black book],
+  file: "/content/reports/black-book-similarity.pdf", pages: (1, 2))
+```
+
+Every chosen page is printed on its own page, scaled to fit inside the margins. The pages have no heading, so they **don't appear in the Contents** (or in the List of Figures); the page numbers simply continue. For a screenshot instead of a PDF, use `file: "/content/reports/x.png"` (one `attach-report` per image).
 
 ### …cite a paper or book?
 

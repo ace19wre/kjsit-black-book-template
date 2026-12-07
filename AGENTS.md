@@ -52,7 +52,9 @@ content/             ✏️  what the student writes
   abbreviations.typ, symbols.typ          "/ term: meaning" lists; page skipped if empty below the CONTENT marker
   chapters/NN-name.typ                    one chapter per file; must also be listed in config.typ
   appendix.typ                            each "= Title" is one appendix (A1, A2, ...); optional
-  publications.typ
+  publications.typ                        papers, certificates, then the paper's similarity + AI reports
+  black-book-reports.typ                  the black book's similarity + AI reports (last pages of the book)
+  reports/                                report PDFs/screenshots for attach-report()
   images/, data/                          figures; CSV files for tables
   references/books.bib, journals.bib      BibTeX; EVERY entry is printed in the Bibliography
 
@@ -63,7 +65,8 @@ template/            🔒 formatting rules
   covers/                 title-page.typ (shared layout), print.typ, digital.typ
   front-matter/           title page, certificate, project approval, declaration, acknowledgement,
                           abstract wrappers; front-matter.typ sets their order
-  utils.typ               gold gradient, academic-year(), student-name formatting, blank page
+  utils.typ               gold gradient, academic-year(), student-name formatting, blank page,
+                          attach-report() for similarity/AI report pages
   ieee.csl                IEEE citation style ("et al." after the first author when 3+ authors)
   tutorial.typ            "YOU TYPE / YOU GET" boxes used only by the sample chapters
   fonts/                  Times New Roman: NOT in Git (licence); pass with --font-path when present
@@ -75,7 +78,8 @@ template/            🔒 formatting rules
 Cover → 2 blank pages → front matter (title page, Certificate, Project Approval, Declaration,
 Acknowledgement, Abstract, CO-PO mapping) → Contents, List of Abbreviations, List of Symbols,
 List of Figures, List of Tables (roman page numbers from Contents = i) → chapters (arabic page
-numbers, Chapter 1 = 1) → Bibliography → Appendices → Publications and Certificates → 2 blank pages.
+numbers, Chapter 1 = 1) → Bibliography → Appendices → Publications and Certificates (ending with the conference paper's
+similarity and AI reports) → the black book's similarity and AI reports → 2 blank pages.
 
 ## Build and verify
 
@@ -186,6 +190,8 @@ Delete `../bb-check` when you are done.
   department's template); the user had them removed. Don't add them back.
 - Contents and lists keep ruled table borders.
 - The inner title page lists student names only (no roll numbers).
+- Similarity and AI reports are not listed in the Contents (the user asked for this). The paper's
+  reports sit with the paper in Publications; the black book's reports are the last pages.
 
 ## Common tasks
 
@@ -243,6 +249,13 @@ write `@key` in the text.
 Don't type a separator; the template adds the dash.
 
 **Appendix:** each `= Title` in `content/appendix.typ` starts a new appendix (A1, A2, …).
+
+**Similarity / AI reports (required by AI&DS):** four reports, first few important pages each.
+The conference paper's similarity + AI reports are `attach-report(...)` calls at the end of
+`content/publications.typ`; the black book's are in `content/black-book-reports.typ` (included last
+in `body.typ`). Each call is a dashed placeholder until given `file:` (a PDF in `content/reports/`,
+with `pages: (1, 2)`, or one .png/.jpg). Report pages have no heading and no running header, so
+they stay out of the Contents and lists; page numbers continue. Don't add a heading for them.
 
 **Student from another department:** set `Stream` and `Stream-Short` in `config.typ`, and replace the
 PSO table at the end of `content/co-po-mapping.typ`.

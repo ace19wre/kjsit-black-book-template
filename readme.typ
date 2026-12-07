@@ -87,7 +87,9 @@ content/
 ├── symbols.typ           page disappears if left empty
 ├── chapters/             one file per chapter (the 4 samples are the tutorial)
 ├── appendix.typ          optional
-├── publications.typ
+├── publications.typ      papers, certificates, paper's similarity + AI reports
+├── black-book-reports.typ  black book's similarity + AI reports
+├── reports/              the report PDFs
 ├── images/               your figures and screenshots
 ├── data/                 CSV files for tables (optional)
 └── references/           books.bib and journals.bib
@@ -165,6 +167,17 @@ List symbols with Greek letters first, then English letters (lower case before u
 === Appendices
 
 Each `= Title` in `content/appendix.typ` starts a new appendix, numbered A1, A2, … (sections A1.1, figures A1.1, equations (A1.1)). Delete everything in that file if you don't need appendices.
+
+=== Similarity and AI reports
+
+AI&DS needs the first few important pages of four reports. The conference paper's similarity and AI reports go in `content/publications.typ` (after your paper); the black book's go in `content/black-book-reports.typ` (the last pages of the book). Each file has a dashed placeholder page for every report. Put the report PDF in `content/reports/`, then add the file and the pages you need:
+
+```typ
+#attach-report([Similarity report of the black book],
+  file: "/content/reports/black-book-similarity.pdf", pages: (1, 2))
+```
+
+Each page is printed on its own page. They have no heading, so they don't appear in the Contents. A screenshot works too: `file: "/content/reports/x.png"`.
 
 == 6. Not from AI&DS?
 

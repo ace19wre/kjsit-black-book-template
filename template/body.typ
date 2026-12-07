@@ -219,3 +219,5 @@
 #heading-style.update("default")
 
 #include "/content/publications.typ"
+
+#include "/content/black-book-reports.typ"
